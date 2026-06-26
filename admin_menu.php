@@ -4,31 +4,41 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
      header('Location: admin_login.html');
 exit;
 }
+$pageTitle = 'Admin menu';
+$activePage = 'admin';
+require_once __DIR__ . '/includes/page_header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Admin menu</title>
-</head>
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h1 class="h2 mb-1">Admin dashboard</h1>
+        <p class="text-muted mb-0">Welcome, <?php echo htmlspecialchars($_SESSION['username']); ?>.</p>
+    </div>
+    <a class="btn btn-outline-primary" href="login.php?action=logout">Logout</a>
+</div>
 
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="page-card h-100 p-4">
+            <h2 class="h5">Search</h2>
+            <p class="text-muted">Find participants or view club performance totals.</p>
+            <a class="btn btn-primary" href="search_form.php">Search records</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="page-card h-100 p-4">
+            <h2 class="h5">Participants</h2>
+            <p class="text-muted">Update scores or remove participant records.</p>
+            <a class="btn btn-primary" href="view_participants_edit_delete.php">Manage participants</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="page-card h-100 p-4">
+            <h2 class="h5">Interest</h2>
+            <p class="text-muted">Review people who registered for future events.</p>
+            <a class="btn btn-primary" href="view_interest.php">View interest</a>
+        </div>
+    </div>
+</div>
 
-<body>
-
-    <h1>Cit-E Cycling web portal</h1>
-
-    <?php
-    echo "<p>Welcome, " . htmlspecialchars($_SESSION['username']) . "</p>";
-    ?>
-    <ul>
-        <li><a href="search_form.php">Search for clubs or participants</a></li>
-        <li><a href="view_participants_edit_delete.php">View all participants to either edit or delete</a></li>
-        <li><a href="view_interest.php">View registered interest</a></li>
-        <li><a href="login.php?action=logout">Logout</a></li>
-   
-    </ul> 
-</body>
-</html>
+<?php require_once __DIR__ . '/includes/page_footer.php'; ?>

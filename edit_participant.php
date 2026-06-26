@@ -4,19 +4,12 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
     header('Location: admin_login.html');
     exit;
 }
+$pageTitle = 'Update participant score';
+$activePage = 'admin';
+require_once __DIR__ . '/includes/page_header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Update participants score</title>
-</head>
-<body>
-<a href=".">Back to index</a>
 <?php
-include 'dbconnect.php';
+require_once __DIR__ . '/includes/dbconnect.php';
 
 try {
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -29,8 +22,8 @@ try {
         $distance     = $_POST['distance_travelled'];
 
         if (empty($power_output) || empty($distance)) {
-            echo "<p>Power output and distance cannot be empty.</p>";
-            echo "<a href='view_participants_edit_delete.php'>Back to participants</a>";
+            echo "<div class='alert alert-warning page-card' role='alert'>Power output and distance cannot be empty.</div>";
+            echo "<a class='btn btn-primary' href='view_participants_edit_delete.php'>Back to participants</a>";
         } else {
             $stmt = $conn->prepare(
                 "UPDATE participant
@@ -43,8 +36,8 @@ try {
             $stmt->bindParam(':id',           $id);
             $stmt->execute();
 
-            echo "<p>Participant updated successfully.</p>";
-            echo "<a href='view_participants_edit_delete.php'>Back to participants</a>";
+            echo "<div class='alert alert-success page-card' role='alert'>Participant updated successfully.</div>";
+            echo "<a class='btn btn-primary' href='view_participants_edit_delete.php'>Back to participants</a>";
         }
 
     } else {
@@ -60,12 +53,11 @@ try {
 
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        include "edit_participant_form.php";
+        include __DIR__ . "/includes/edit_participant_form.php";
     }
 
 } catch(PDOException $e) {
-    echo $e->getMessage();
+    echo "<div class='alert alert-danger page-card' role='alert'>" . htmlspecialchars($e->getMessage()) . "</div>";
 }
+require_once __DIR__ . '/includes/page_footer.php';
 ?>
-</body>
-</html>

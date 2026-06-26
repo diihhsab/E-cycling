@@ -6,18 +6,12 @@ if (isset($_GET['action']) && $_GET['action'] == 'logout') {
     header('Location: index.html');
     exit;
 }
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Login</title>
-</head>
-<body>
-<?php
-include 'dbconnect.php';
+require_once __DIR__ . '/includes/dbconnect.php';
+
+$message = '';
+$messageType = 'warning';
+$buttonUrl = 'admin_login.html';
+$buttonText = 'Go to login';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
@@ -46,18 +40,25 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             header('Location: admin_menu.php');
             exit;
         } else {
-            echo "<p>Invalid username or password. Please try again.</p>";
-            echo "<a href='admin_login.html'>Go back</a>";
+            $message = 'Invalid username or password. Please try again.';
+            $messageType = 'danger';
+            $buttonText = 'Go back';
         }
 
     } catch(PDOException $e) {
-        echo $e->getMessage();
+        $message = $e->getMessage();
+        $messageType = 'danger';
     }
 
 } else {
-    echo "You're here by mistake";
-    echo "<a href='admin_login.html'>Go to login</a>";
+    $message = "You're here by mistake.";
 }
+
+$pageTitle = 'Login';
+$activePage = 'login';
+require_once __DIR__ . '/includes/page_header.php';
+echo "<div class='alert alert-" . htmlspecialchars($messageType) . " page-card' role='alert'>" . htmlspecialchars($message) . "</div>";
+echo "<a class='btn btn-primary' href='" . htmlspecialchars($buttonUrl) . "'>" . htmlspecialchars($buttonText) . "</a>";
+
+require_once __DIR__ . '/includes/page_footer.php';
 ?>
-</body>
-</html>

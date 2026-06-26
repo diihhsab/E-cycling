@@ -4,32 +4,38 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
     header('Location: admin_login.html');
     exit;
 }
+$pageTitle = 'Search records';
+$activePage = 'admin';
+require_once __DIR__ . '/includes/page_header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Search for participants or clubs</title>
-</head>
-<body>
-    <a href="admin_menu.php">Back to menu</a>
-    <h1>Search for participants or clubs</h1>
 
-    <h2>Search for an individual participant</h2>
-    <form action="search_result.php" method="POST">
-        <p>Participant firstname or surname</p>
-        <input type="text" name="firstname"><br>
-        <input type="hidden" name="participant" value="1">
-        <input type="Submit">
-    </form>
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <h1 class="h2 mb-0">Search records</h1>
+    <a class="btn btn-outline-primary" href="admin_menu.php">Back to menu</a>
+</div>
 
-    <h2>Search for a club / team</h2>
-    <form action="search_result.php" method="POST">
-        <p>Club name</p>
-        <input type="text" name="club"><br>
-        <input type="Submit">
-    </form>
-</body>
-</html>
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="page-card p-4 h-100">
+            <h2 class="h4">Search participants</h2>
+            <form action="search_result.php" method="POST">
+                <label class="form-label" for="firstname">Participant firstname or surname</label>
+                <input class="form-control mb-3" type="text" id="firstname" name="firstname" required>
+                <input type="hidden" name="participant" value="1">
+                <button class="btn btn-primary" type="submit">Search participants</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="page-card p-4 h-100">
+            <h2 class="h4">Search clubs</h2>
+            <form action="search_result.php" method="POST">
+                <label class="form-label" for="club">Club name</label>
+                <input class="form-control mb-3" type="text" id="club" name="club" required>
+                <button class="btn btn-primary" type="submit">Search clubs</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<?php require_once __DIR__ . '/includes/page_footer.php'; ?>

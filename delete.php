@@ -4,18 +4,12 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
     header('Location: admin_login.html');
     exit;
 }
+$pageTitle = 'Delete participant';
+$activePage = 'admin';
+require_once __DIR__ . '/includes/page_header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Delete participant</title>
-</head>
-<body>
 <?php
-include 'dbconnect.php';
+require_once __DIR__ . '/includes/dbconnect.php';
 
 try {
     $conn = new PDO("mysql:host=$servername;dbname=$database", $username, $password);
@@ -29,8 +23,8 @@ try {
         $stmt->bindParam(':id', $id);
         $stmt->execute();
 
-        echo "<p>Participant deleted successfully.</p>";
-        echo "<a href='view_participants_edit_delete.php'>Back to participants</a>";
+        echo "<div class='alert alert-success page-card' role='alert'>Participant deleted successfully.</div>";
+        echo "<a class='btn btn-primary' href='view_participants_edit_delete.php'>Back to participants</a>";
 
     } else {
 
@@ -41,19 +35,22 @@ try {
         $stmt->execute();
         $p = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        echo "<p>Are you sure you want to delete <strong>"
-             . $p['firstname'] . " " . $p['surname']
+        echo "<div class='row justify-content-center'><div class='col-lg-6'>";
+        echo "<div class='page-card p-4'>";
+        echo "<h1 class='h3'>Delete participant</h1>";
+        echo "<p class='text-muted'>Are you sure you want to delete <strong>"
+             . htmlspecialchars($p['firstname']) . " " . htmlspecialchars($p['surname'])
              . "</strong>? This cannot be undone.</p>";
-        echo "<form method='POST' action='delete.php'>";
-        echo "<input type='hidden' name='id' value='" . $p['id'] . "'>";
-        echo "<input type='submit' value='Yes, delete this participant'>";
+        echo "<form method='POST' action='delete.php' class='d-flex gap-2'>";
+        echo "<input type='hidden' name='id' value='" . htmlspecialchars($p['id']) . "'>";
+        echo "<button class='btn btn-danger' type='submit'>Yes, delete this participant</button>";
+        echo "<a class='btn btn-outline-primary' href='view_participants_edit_delete.php'>Cancel</a>";
         echo "</form>";
-        echo "<a href='view_participants_edit_delete.php'>Cancel</a>";
+        echo "</div></div></div>";
     }
 
 } catch(PDOException $e) {
-    echo $e->getMessage();
+    echo "<div class='alert alert-danger page-card' role='alert'>" . htmlspecialchars($e->getMessage()) . "</div>";
 }
+require_once __DIR__ . '/includes/page_footer.php';
 ?>
-</body>
-</html>

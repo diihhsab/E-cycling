@@ -1,0 +1,35 @@
+:root {
+    --cycling-deep: #102a43;
+    --cycling-surface: #f5f7fb;
+}
+
+body {
+    background: var(--cycling-surface);
+    color: var(--cycling-deep);
+}
+
+.page-card {
+    background: #ffffff;
+    border: 1px solid rgba(16, 42, 67, 0.08);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(16, 42, 67, 0.08);
+}
+
+.hero-panel {
+    background: linear-gradient(135deg, #0d6efd, #1f7a8c);
+    border-radius: 8px;
+    color: #ffffff;
+}
+
+.table thead th {
+    white-space: nowrap;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.action-link {
+    text-decoration: none;
+    font-weight: 600;
+}
